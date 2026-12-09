@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Searches and Sorts</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+            line-height: 1.6;
+        }
+        .nav {
+            margin-bottom: 20px;
+        }
+        .nav button {
+            margin-right: 10px;
+            padding: 10px 15px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+        .section {
+            display: none;
+        }
+        .section.active {
+            display: block;
+        }
+        h2 {
+            color: #333;
+        }
+        p {
+            font-size: 18px;
+        }
+        button {
+            background-color: #007BFF;
+            color: white;
+            border: none;
+            padding: 10px 15px;
+            font-size: 16px;
+            cursor: pointer;
+            border-radius: 5px;
+        }
+        button:hover {
+            background-color: #0056b3;
+        }
+    </style>
+</head>
+<body>
+    <h1>Searches and Sorts</h1>
+    <div class="nav">
+        <button onclick="showSection('searches')">Searches</button>
+        <button onclick="showSection('sorts')">Sorts</button>
+    </div>
+    <div id="searches" class="section">
+        <h2>Searches</h2>
+        <p>Array: <span id="search-array">[ ]</span></p>
+        <p>Result: <span id="search-result">N/A</span></p>
+        <button onclick="linearSearch()">Linear Search</button>
+        <button onclick="binarySearch()">Binary Search</button>
+    </div>
+    <div id="sorts" class="section">
+        <h2>Sorts</h2>
+        <p>Array: <span id="sort-array">[ ]</span></p>
+        <p>Result: <span id="sort-result">N/A</span></p>
+        <button onclick="bubbleSort()">Bubble Sort</button>
+        <button onclick="selectionSort()">Selection Sort</button>
+    </div>
+    <script>
+        // Placeholder for JavaScript functions
+        function showSection(sectionId) {
+            document.querySelectorAll('.section').forEach(section => {
+                section.classList.remove('active');
+            });
+            document.getElementById(sectionId).classList.add('active');
+        }
+    </script>
+</body>
+</html>
