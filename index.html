@@ -8,28 +8,32 @@
         body {
             font-family: Arial, sans-serif;
             margin: 20px;
-            line-height: 1.6;
+            line-height: 1.5;
+            color: #222;
+            max-width: 960px;
         }
-        .nav {
-            margin-bottom: 20px;
-        }
-        .nav button {
-            margin-right: 10px;
-            padding: 10px 15px;
-            font-size: 16px;
-            cursor: pointer;
-        }
-        .section {
-            display: none;
-        }
-        .section.active {
-            display: block;
+        h1 {
+            margin-bottom: 0.2em;
         }
         h2 {
             color: #333;
+            font-size: 1.25rem;
+            margin-bottom: 0.4em;
         }
-        p {
-            font-size: 18px;
+        section {
+            margin-bottom: 1.5rem;
+        }
+        .intro {
+            margin-top: 0;
+        }
+        label {
+            font-weight: bold;
+        }
+        input[type="number"] {
+            font-size: 16px;
+            padding: 8px;
+            width: 8rem;
+            margin: 0 8px;
         }
         button {
             background-color: #007BFF;
@@ -39,40 +43,1057 @@
             font-size: 16px;
             cursor: pointer;
             border-radius: 5px;
+            margin: 0 8px 8px 0;
         }
         button:hover {
             background-color: #0056b3;
+        }
+        button:disabled {
+            background-color: #8eb7e8;
+            cursor: default;
+        }
+        button.secondary {
+            background-color: #6c757d;
+        }
+        button.secondary:hover {
+            background-color: #545b62;
+        }
+        button.small {
+            font-size: 14px;
+            padding: 4px 8px;
+            margin: 0;
+        }
+        .row {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 4px;
+            margin-bottom: 10px;
+        }
+        .array-line {
+            font-size: 18px;
+        }
+        .items {
+            list-style: none;
+            padding: 0;
+            margin: 8px 0 0;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+        .items li {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            padding: 4px 8px;
+            background: #f8f9fa;
+        }
+        .index {
+            color: #666;
+            font-size: 14px;
+        }
+        .panel {
+            border: 1px solid #cfe2ff;
+            background: #f4f8ff;
+            padding: 12px;
+            border-radius: 6px;
+            margin-top: 8px;
+        }
+        .hint {
+            margin: 0 0 8px;
+        }
+        .error {
+            color: #a40000;
+            font-weight: bold;
+            min-height: 1.2em;
+        }
+        .table-wrap {
+            overflow-x: auto;
+        }
+        table {
+            border-collapse: collapse;
+            width: 100%;
+            font-size: 15px;
+        }
+        th, td {
+            border: 1px solid #ccc;
+            padding: 6px 8px;
+            text-align: left;
+            vertical-align: top;
+        }
+        th {
+            background: #f0f0f0;
+        }
+        tr.active {
+            background: #fff3bf;
+        }
+        .tracing {
+            margin: 0 0 8px;
+            font-style: italic;
+        }
+        button.page-btn,
+        button.mode-btn {
+            background: #e9ecef;
+            color: #222;
+        }
+        button.page-btn:hover,
+        button.mode-btn:hover {
+            background: #dde1e5;
+        }
+        button.page-btn[aria-pressed="true"],
+        button.mode-btn[aria-pressed="true"] {
+            background: #007BFF;
+            color: white;
+        }
+        button.page-btn[aria-pressed="true"]:hover,
+        button.mode-btn[aria-pressed="true"]:hover {
+            background: #0056b3;
+        }
+        .visual-controls,
+        .manual-steps {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 10px;
+        }
+        .manual-steps[hidden] {
+            display: none;
+        }
+        .instruction-count {
+            margin: 0;
+            color: #444;
+        }
+        .page-stage {
+            perspective: 1200px;
+        }
+        .page.flip {
+            animation: pageFlip 0.4s ease;
+            transform-origin: left center;
+        }
+        @keyframes pageFlip {
+            from {
+                transform: rotateY(-55deg);
+                opacity: 0.35;
+            }
+            to {
+                transform: rotateY(0);
+                opacity: 1;
+            }
+        }
+        .cells {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            align-items: flex-end;
+            min-height: 110px;
+            padding: 16px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            background: #fff;
+        }
+        .cell {
+            width: 72px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+        }
+        .box {
+            width: 56px;
+            min-height: 52px;
+            box-sizing: border-box;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 2px solid #bbb;
+            border-radius: 6px;
+            font-size: 22px;
+            background: #f8f9fa;
+        }
+        .cell.check .box {
+            background: #fff3bf;
+            border-color: #d4a800;
+        }
+        .cell.compare .box {
+            background: #ffe0c2;
+            border-color: #e07a00;
+        }
+        .cell.swap .box {
+            background: #d6e8ff;
+            border-color: #007BFF;
+        }
+        .cell.found .box {
+            background: #d8f5d8;
+            border-color: #1b7a1b;
+        }
+        .cell.outside .box {
+            opacity: 0.35;
+        }
+        .meta {
+            width: 72px;
+            margin-top: 4px;
+            font-size: 13px;
+            line-height: 1.2;
+            color: #555;
+        }
+        .visual-stage {
+            font-weight: bold;
+            margin: 0 0 8px;
+        }
+        .visual-action {
+            margin: 12px 0 0;
+            padding: 10px 12px;
+            background: #f8f9fa;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            font-size: 16px;
+        }
+        .legend {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            list-style: none;
+            padding: 0;
+            margin: 10px 0 0;
+            font-size: 14px;
+        }
+        .legend li {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .swatch {
+            width: 16px;
+            height: 16px;
+            border: 2px solid #bbb;
+            border-radius: 3px;
+            background: #f8f9fa;
+        }
+        .swatch.check {
+            background: #fff3bf;
+            border-color: #d4a800;
+        }
+        .swatch.compare {
+            background: #ffe0c2;
+            border-color: #e07a00;
+        }
+        .swatch.swap {
+            background: #d6e8ff;
+            border-color: #007BFF;
+        }
+        .swatch.found {
+            background: #d8f5d8;
+            border-color: #1b7a1b;
+        }
+        .output {
+            font-size: 18px;
+            margin: 12px 0 0;
+            padding: 8px 12px;
+            border-left: 4px solid #007BFF;
+            background: #f4f8ff;
         }
     </style>
 </head>
 <body>
     <h1>Searches and Sorts</h1>
-    <div class="nav">
-        <button onclick="showSection('searches')">Searches</button>
-        <button onclick="showSection('sorts')">Sorts</button>
-    </div>
-    <div id="searches" class="section">
-        <h2>Searches</h2>
-        <p>Array: <span id="search-array">[ ]</span></p>
-        <p>Result: <span id="search-result">N/A</span></p>
-        <button onclick="linearSearch()">Linear Search</button>
-        <button onclick="binarySearch()">Binary Search</button>
-    </div>
-    <div id="sorts" class="section">
-        <h2>Sorts</h2>
-        <p>Array: <span id="sort-array">[ ]</span></p>
-        <p>Result: <span id="sort-result">N/A</span></p>
-        <button onclick="bubbleSort()">Bubble Sort</button>
-        <button onclick="selectionSort()">Selection Sort</button>
-    </div>
+    <p class="intro">Add numbers one at a time, then run a search or a sort. Each step below follows the loops in <code>Main.java</code>.</p>
+
+    <section>
+        <h2>Your list</h2>
+        <form id="add-form" class="row" novalidate>
+            <label for="value-input">Number</label>
+            <input id="value-input" type="number" step="1" inputmode="numeric">
+            <button type="submit">Add number</button>
+            <button type="button" id="clear-btn" class="secondary">Clear</button>
+        </form>
+        <p class="array-line">Your array: <span id="array-view">[]</span></p>
+        <ul id="items" class="items"></ul>
+    </section>
+
+    <section>
+        <h2>Options</h2>
+        <div class="row">
+            <label for="target-input">Target</label>
+            <input id="target-input" type="number" step="1" inputmode="numeric">
+        </div>
+        <div>
+            <button type="button" id="linear-btn">Linear search</button>
+            <button type="button" id="binary-btn">Binary search</button>
+        </div>
+        <div id="binary-panel" class="panel" hidden>
+            <p class="hint">Binary search uses a sorted list. Choose a sort and the trace will start.</p>
+            <button type="button" id="binary-selection">Selection sort</button>
+            <button type="button" id="binary-bubble">Bubble sort</button>
+        </div>
+        <p class="hint">Or sort the array directly, without searching:</p>
+        <div>
+            <button type="button" id="sort-selection">Selection sort</button>
+            <button type="button" id="sort-bubble">Bubble sort</button>
+        </div>
+        <p id="error" class="error" role="alert"></p>
+    </section>
+
+    <section id="result-section" hidden>
+        <div class="page-nav">
+            <button type="button" id="show-table" class="page-btn" aria-pressed="true">Trace table</button>
+            <button type="button" id="show-visual" class="page-btn" aria-pressed="false">Visual</button>
+        </div>
+        <p id="tracing-note" class="tracing" hidden>Tracing…</p>
+        <div class="page-stage">
+            <div id="table-page" class="page">
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Step</th>
+                                <th>Stage</th>
+                                <th>Variables</th>
+                                <th>What the computer does</th>
+                                <th>Array</th>
+                            </tr>
+                        </thead>
+                        <tbody id="trace-body"></tbody>
+                    </table>
+                </div>
+            </div>
+            <div id="visual-page" class="page" hidden>
+                <div class="visual-controls">
+                    <button type="button" id="mode-auto" class="mode-btn playback-btn" aria-pressed="false">Automatic</button>
+                    <button type="button" id="mode-manual" class="mode-btn playback-btn" aria-pressed="true">Manual</button>
+                </div>
+                <div id="manual-steps" class="manual-steps" hidden>
+                    <button type="button" id="prev-step" class="playback-btn">Previous step</button>
+                    <button type="button" id="next-step" class="playback-btn">Next step</button>
+                    <p id="instruction-count" class="instruction-count"></p>
+                </div>
+                <p id="visual-stage" class="visual-stage"></p>
+                <div id="visual-cells" class="cells"></div>
+                <ul class="legend">
+                    <li><span class="swatch check"></span> Looking here</li>
+                    <li><span class="swatch compare"></span> Comparing</li>
+                    <li><span class="swatch swap"></span> Swapping</li>
+                    <li><span class="swatch found"></span> Found</li>
+                </ul>
+                <p id="visual-action" class="visual-action"></p>
+            </div>
+        </div>
+        <p id="output" class="output" hidden></p>
+    </section>
+
     <script>
-        // Placeholder for JavaScript functions
-        function showSection(sectionId) {
-            document.querySelectorAll('.section').forEach(section => {
-                section.classList.remove('active');
-            });
-            document.getElementById(sectionId).classList.add('active');
+        const numbers = [];
+        let runToken = 0;
+        let currentPage = "table";
+        let playMode = "manual";
+        let playbackActive = false;
+        let activeSteps = [];
+        let stepCursor = 0;
+        let nextResolver = null;
+        let prevResolver = null;
+        let advanceTimer = null;
+        let advanceFinish = null;
+        let modeWatcher = null;
+
+        const valueInput = document.getElementById("value-input");
+        const targetInput = document.getElementById("target-input");
+        const arrayView = document.getElementById("array-view");
+        const items = document.getElementById("items");
+        const error = document.getElementById("error");
+        const binaryPanel = document.getElementById("binary-panel");
+        const resultSection = document.getElementById("result-section");
+        const tracingNote = document.getElementById("tracing-note");
+        const traceBody = document.getElementById("trace-body");
+        const tablePage = document.getElementById("table-page");
+        const visualPage = document.getElementById("visual-page");
+        const visualStage = document.getElementById("visual-stage");
+        const visualCells = document.getElementById("visual-cells");
+        const visualAction = document.getElementById("visual-action");
+        const showTableBtn = document.getElementById("show-table");
+        const showVisualBtn = document.getElementById("show-visual");
+        const modeAutoBtn = document.getElementById("mode-auto");
+        const modeManualBtn = document.getElementById("mode-manual");
+        const manualSteps = document.getElementById("manual-steps");
+        const prevStepBtn = document.getElementById("prev-step");
+        const nextStepBtn = document.getElementById("next-step");
+        const instructionCount = document.getElementById("instruction-count");
+        const output = document.getElementById("output");
+
+        function formatList(arr) {
+            return "[" + arr.join(", ") + "]";
         }
+
+        function addMark(marks, index, role) {
+            if (!Number.isInteger(index) || index < 0) {
+                return;
+            }
+            if (!marks[index]) {
+                marks[index] = [];
+            }
+            if (!marks[index].includes(role)) {
+                marks[index].push(role);
+            }
+        }
+
+        function showPage(name, animate) {
+            currentPage = name;
+            const showTable = name === "table";
+            tablePage.hidden = !showTable;
+            visualPage.hidden = showTable;
+            showTableBtn.setAttribute("aria-pressed", showTable ? "true" : "false");
+            showVisualBtn.setAttribute("aria-pressed", showTable ? "false" : "true");
+            if (!tracingNote.hidden) {
+                updatePlaybackControls();
+            }
+            if (!animate) {
+                return;
+            }
+            const page = showTable ? tablePage : visualPage;
+            page.classList.remove("flip");
+            void page.offsetWidth;
+            page.classList.add("flip");
+        }
+
+        function parseWholeNumber(raw) {
+            const text = String(raw).trim();
+            if (!/^-?\d+$/.test(text)) {
+                return null;
+            }
+            const value = Number(text);
+            if (!Number.isSafeInteger(value) || value > 2147483647 || value < -2147483648) {
+                return null;
+            }
+            return value;
+        }
+
+        function showError(message) {
+            error.textContent = message;
+        }
+
+        function renderList() {
+            arrayView.textContent = formatList(numbers);
+            items.replaceChildren();
+            numbers.forEach((value, index) => {
+                const li = document.createElement("li");
+                const indexLabel = document.createElement("span");
+                indexLabel.className = "index";
+                indexLabel.textContent = "index " + index;
+                const valueLabel = document.createElement("span");
+                valueLabel.textContent = String(value);
+                const removeBtn = document.createElement("button");
+                removeBtn.type = "button";
+                removeBtn.className = "small secondary";
+                removeBtn.textContent = "Remove";
+                removeBtn.addEventListener("click", () => {
+                    numbers.splice(index, 1);
+                    renderList();
+                });
+                li.append(indexLabel, valueLabel, removeBtn);
+                items.append(li);
+            });
+        }
+
+        function setBusy(busy) {
+            document.querySelectorAll("button, input").forEach((el) => {
+                if (el.classList.contains("page-btn") || el.classList.contains("playback-btn")) {
+                    return;
+                }
+                el.disabled = busy;
+            });
+        }
+
+        function updatePlaybackControls() {
+            modeAutoBtn.setAttribute("aria-pressed", playMode === "automatic" ? "true" : "false");
+            modeManualBtn.setAttribute("aria-pressed", playMode === "manual" ? "true" : "false");
+            const manual = playMode === "manual" && playbackActive;
+            manualSteps.hidden = !manual;
+            prevStepBtn.disabled = !advanceFinish || stepCursor <= 0;
+            nextStepBtn.disabled = !advanceFinish || stepCursor >= activeSteps.length - 1;
+            if (!tracingNote.hidden) {
+                if (playMode === "manual" && currentPage !== "visual") {
+                    tracingNote.textContent = "Use Previous step or Next step on the Visual page.";
+                } else if (playMode === "manual") {
+                    tracingNote.textContent = "Use Previous step or Next step.";
+                } else {
+                    tracingNote.textContent = "Tracing…";
+                }
+            }
+        }
+
+        function cancelAdvance() {
+            if (advanceTimer) {
+                clearTimeout(advanceTimer);
+                advanceTimer = null;
+            }
+            const pending = advanceFinish;
+            advanceFinish = null;
+            nextResolver = null;
+            prevResolver = null;
+            modeWatcher = null;
+            if (pending) {
+                pending();
+            }
+        }
+
+        function waitForAdvance(token) {
+            return new Promise((resolve) => {
+                let settled = false;
+                const finish = (move) => {
+                    if (settled) {
+                        return;
+                    }
+                    settled = true;
+                    if (advanceTimer) {
+                        clearTimeout(advanceTimer);
+                        advanceTimer = null;
+                    }
+                    advanceFinish = null;
+                    nextResolver = null;
+                    prevResolver = null;
+                    modeWatcher = null;
+                    if (token === runToken) {
+                        updatePlaybackControls();
+                    }
+                    resolve(move || "next");
+                };
+                advanceFinish = () => finish("next");
+                const arm = () => {
+                    if (settled) {
+                        return;
+                    }
+                    if (token !== runToken) {
+                        finish("next");
+                        return;
+                    }
+                    if (advanceTimer) {
+                        clearTimeout(advanceTimer);
+                        advanceTimer = null;
+                    }
+                    nextResolver = null;
+                    prevResolver = null;
+                    if (playMode === "automatic") {
+                        advanceTimer = setTimeout(() => finish("next"), 220);
+                    } else {
+                        nextResolver = () => finish("next");
+                        prevResolver = () => finish("previous");
+                    }
+                    updatePlaybackControls();
+                };
+                modeWatcher = arm;
+                arm();
+            });
+        }
+
+        function setPlayMode(mode) {
+            if (playMode === mode) {
+                return;
+            }
+            playMode = mode;
+            if (mode === "manual" && !resultSection.hidden) {
+                showPage("visual", currentPage !== "visual");
+            }
+            if (modeWatcher) {
+                modeWatcher();
+            } else {
+                updatePlaybackControls();
+            }
+        }
+
+        function appendRow(stepNumber, step) {
+            const tr = document.createElement("tr");
+            [
+                String(stepNumber),
+                step.stage,
+                step.variables,
+                step.action,
+                step.array
+            ].forEach((text) => {
+                const td = document.createElement("td");
+                td.textContent = text;
+                tr.append(td);
+            });
+            traceBody.append(tr);
+            return tr;
+        }
+
+        function renderVisual(step) {
+            visualStage.textContent = step.stage;
+            visualAction.textContent = step.description || step.action;
+            visualCells.replaceChildren();
+            const range = step.range;
+            const allRoles = Object.values(step.marks || {}).flat();
+            const comparing = allRoles.includes("j") || allRoles.includes("j+1") || allRoles.includes("mid");
+            step.values.forEach((value, index) => {
+                const roles = (step.marks && step.marks[index]) || [];
+                const cell = document.createElement("div");
+                cell.className = "cell";
+                if (range && (index < range[0] || index > range[1])) {
+                    cell.classList.add("outside");
+                } else if (roles.includes("found")) {
+                    cell.classList.add("found");
+                } else if (roles.includes("swap")) {
+                    cell.classList.add("swap");
+                } else if (roles.includes("j") || roles.includes("j+1") || roles.includes("mid") || (roles.includes("min") && comparing)) {
+                    cell.classList.add("compare");
+                } else if (roles.includes("i") || roles.includes("left") || roles.includes("right") || roles.includes("min")) {
+                    cell.classList.add("check");
+                }
+                const box = document.createElement("div");
+                box.className = "box";
+                box.textContent = String(value);
+                const meta = document.createElement("div");
+                meta.className = "meta";
+                const labels = ["index " + index].concat(roles.filter((role) => role !== "swap" && role !== "found"));
+                meta.textContent = labels.join(" · ");
+                cell.append(box, meta);
+                visualCells.append(cell);
+            });
+        }
+
+        async function play(steps, outputText) {
+            const token = ++runToken;
+            cancelAdvance();
+            showError("");
+            playbackActive = true;
+            resultSection.hidden = false;
+            if (playMode === "manual") {
+                showPage("visual", false);
+            } else {
+                showPage(currentPage, false);
+            }
+            tracingNote.hidden = false;
+            tracingNote.textContent = "Tracing…";
+            output.hidden = true;
+            output.textContent = "";
+            traceBody.replaceChildren();
+            visualCells.replaceChildren();
+            visualStage.textContent = "";
+            visualAction.textContent = "";
+            instructionCount.textContent = "";
+            activeSteps = steps;
+            stepCursor = 0;
+            setBusy(true);
+            updatePlaybackControls();
+            resultSection.scrollIntoView({ behavior: "smooth", block: "start" });
+
+            const shownRows = [];
+            function showInstruction(index) {
+                while (shownRows.length <= index) {
+                    const rowNumber = shownRows.length;
+                    shownRows.push(appendRow(rowNumber + 1, steps[rowNumber]));
+                }
+                shownRows.forEach((row, rowIndex) => {
+                    row.hidden = rowIndex > index;
+                    row.classList.toggle("active", rowIndex === index);
+                });
+                instructionCount.textContent = "Instruction " + (index + 1) + " of " + steps.length;
+                renderVisual(steps[index]);
+                if (currentPage === "table") {
+                    shownRows[index].scrollIntoView({ block: "nearest" });
+                }
+            }
+
+            let index = 0;
+            while (token === runToken) {
+                stepCursor = index;
+                showInstruction(index);
+                const atEnd = index === steps.length - 1;
+                output.hidden = !atEnd;
+                if (atEnd) {
+                    output.textContent = outputText;
+                }
+                tracingNote.hidden = atEnd;
+                setBusy(!atEnd);
+                updatePlaybackControls();
+                if (playMode === "automatic" && atEnd) {
+                    break;
+                }
+                const move = await waitForAdvance(token);
+                if (token !== runToken) {
+                    return;
+                }
+                if (move === "previous" && index > 0) {
+                    index--;
+                } else if (index < steps.length - 1) {
+                    index++;
+                } else {
+                    break;
+                }
+            }
+
+            if (token !== runToken) {
+                return;
+            }
+            playbackActive = false;
+            nextResolver = null;
+            modeWatcher = null;
+            tracingNote.hidden = true;
+            output.hidden = false;
+            output.textContent = outputText;
+            updatePlaybackControls();
+            output.scrollIntoView({ block: "nearest" });
+            setBusy(false);
+        }
+
+        function linearSearch(arr, target) {
+            const steps = [];
+            const arrayText = formatList(arr);
+            const values = arr.slice();
+            for (let i = 0; i < arr.length; i++) {
+                const value = arr[i];
+                const marks = {};
+                if (value === target) {
+                    addMark(marks, i, "found");
+                    steps.push({
+                        stage: "Linear search",
+                        variables: "i = " + i + ", arr.get(i) = " + value + ", target = " + target,
+                        action: "arr.get(i) == target, return " + i,
+                        description: "Comparing index " + i + " (" + value + ") with the target " + target + ". They are equal, so the target is found at index " + i + ".",
+                        array: arrayText,
+                        values: values,
+                        marks: marks
+                    });
+                    return { steps, output: "Target found in: " + i };
+                }
+                addMark(marks, i, "i");
+                steps.push({
+                    stage: "Linear search",
+                    variables: "i = " + i + ", arr.get(i) = " + value + ", target = " + target,
+                    action: "arr.get(i) != target, check the next index",
+                    description: "Comparing index " + i + " (" + value + ") with the target " + target + ". They are not equal, so the search checks the next index.",
+                    array: arrayText,
+                    values: values,
+                    marks: marks
+                });
+            }
+            steps.push({
+                stage: "Linear search",
+                variables: "i = " + arr.length + ", target = " + target,
+                action: "loop finished, return -1",
+                description: "Every value was compared with the target " + target + ". None of them matched, so the target was not found.",
+                array: arrayText,
+                values: values,
+                marks: {}
+            });
+            return { steps, output: "Target not found!" };
+        }
+
+        function binaryMarks(left, right, mid, found) {
+            const marks = {};
+            addMark(marks, left, "left");
+            addMark(marks, right, "right");
+            if (mid !== null) {
+                addMark(marks, mid, "mid");
+                if (found) {
+                    addMark(marks, mid, "found");
+                }
+            }
+            return marks;
+        }
+
+        function binarySearch(sortedArr, target) {
+            const steps = [];
+            const arrayText = formatList(sortedArr);
+            const values = sortedArr.slice();
+            let left = 0;
+            let right = sortedArr.length - 1;
+            while (left <= right) {
+                const mid = left + Math.floor((right - left) / 2);
+                const midVal = sortedArr[mid];
+                const variables = "left = " + left + ", right = " + right + ", mid = " + mid + ", arr.get(mid) = " + midVal + ", target = " + target;
+                if (midVal === target) {
+                    steps.push({
+                        stage: "Binary search",
+                        variables: variables,
+                        action: "arr.get(mid) == target, return \"" + target + " found in " + mid + "\"",
+                        description: "Comparing the middle value, index " + mid + " (" + midVal + "), with the target " + target + ". They are equal, so the target is found at index " + mid + ".",
+                        array: arrayText,
+                        values: values,
+                        marks: binaryMarks(left, right, mid, true),
+                        range: [left, right]
+                    });
+                    return { steps, output: target + " found in " + mid };
+                }
+                if (midVal < target) {
+                    steps.push({
+                        stage: "Binary search",
+                        variables: variables,
+                        action: "arr.get(mid) < target, left = mid + 1",
+                        description: "Comparing the middle value, index " + mid + " (" + midVal + "), with the target " + target + ". " + midVal + " is less than " + target + ", so the search continues on the right and left becomes " + (mid + 1) + ".",
+                        array: arrayText,
+                        values: values,
+                        marks: binaryMarks(left, right, mid, false),
+                        range: [left, right]
+                    });
+                    left = mid + 1;
+                } else {
+                    steps.push({
+                        stage: "Binary search",
+                        variables: variables,
+                        action: "arr.get(mid) > target, right = mid - 1",
+                        description: "Comparing the middle value, index " + mid + " (" + midVal + "), with the target " + target + ". " + midVal + " is greater than " + target + ", so the search continues on the left and right becomes " + (mid - 1) + ".",
+                        array: arrayText,
+                        values: values,
+                        marks: binaryMarks(left, right, mid, false),
+                        range: [left, right]
+                    });
+                    right = mid - 1;
+                }
+            }
+            steps.push({
+                stage: "Binary search",
+                variables: "left = " + left + ", right = " + right + ", target = " + target,
+                action: "left > right, return \"Target not found!\"",
+                description: "Left (" + left + ") is now past right (" + right + "), so the bounds have crossed. Nothing is left to compare, and the target " + target + " was not found.",
+                array: arrayText,
+                values: values,
+                marks: binaryMarks(left, right, null, false)
+            });
+            return { steps, output: "Target not found!" };
+        }
+
+        function selectionSort(arr) {
+            const a = arr.slice();
+            const steps = [];
+            for (let i = 0; i < a.length - 1; i++) {
+                let minIndex = i;
+                const assumeMarks = {};
+                addMark(assumeMarks, i, "i");
+                addMark(assumeMarks, minIndex, "min");
+                steps.push({
+                    stage: "Selection sort",
+                    variables: "i = " + i + ", minIndex = " + minIndex,
+                    action: "assume the value at i is the minimum",
+                    description: "Nothing is compared yet. Index " + i + " (" + a[i] + ") is treated as the smallest value so far.",
+                    array: formatList(a),
+                    values: a.slice(),
+                    marks: assumeMarks
+                });
+                for (let j = i + 1; j < a.length; j++) {
+                    if (a[j] < a[minIndex]) {
+                        const oldMin = minIndex;
+                        const marks = {};
+                        addMark(marks, i, "i");
+                        addMark(marks, j, "j");
+                        addMark(marks, oldMin, "min");
+                        steps.push({
+                            stage: "Selection sort",
+                            variables: "i = " + i + ", j = " + j + ", minIndex = " + oldMin + ", arr.get(j) = " + a[j] + ", arr.get(minIndex) = " + a[oldMin],
+                            action: "arr.get(j) < arr.get(minIndex), minIndex = " + j,
+                            description: "Comparing index " + j + " (" + a[j] + ") with the current minimum at index " + oldMin + " (" + a[oldMin] + "). " + a[j] + " is smaller, so the minimum moves to index " + j + ".",
+                            array: formatList(a),
+                            values: a.slice(),
+                            marks: marks
+                        });
+                        minIndex = j;
+                    } else {
+                        const marks = {};
+                        addMark(marks, i, "i");
+                        addMark(marks, j, "j");
+                        addMark(marks, minIndex, "min");
+                        steps.push({
+                            stage: "Selection sort",
+                            variables: "i = " + i + ", j = " + j + ", minIndex = " + minIndex + ", arr.get(j) = " + a[j] + ", arr.get(minIndex) = " + a[minIndex],
+                            action: "arr.get(j) >= arr.get(minIndex), keep minIndex",
+                            description: "Comparing index " + j + " (" + a[j] + ") with the current minimum at index " + minIndex + " (" + a[minIndex] + "). " + a[j] + " is not smaller, so the minimum stays at index " + minIndex + ".",
+                            array: formatList(a),
+                            values: a.slice(),
+                            marks: marks
+                        });
+                    }
+                }
+                const placedValue = a[i];
+                const chosenValue = a[minIndex];
+                const temp = a[minIndex];
+                a[minIndex] = a[i];
+                a[i] = temp;
+                const swapMarks = {};
+                addMark(swapMarks, i, "i");
+                addMark(swapMarks, minIndex, "min");
+                addMark(swapMarks, i, "swap");
+                addMark(swapMarks, minIndex, "swap");
+                steps.push({
+                    stage: "Selection sort",
+                    variables: "i = " + i + ", minIndex = " + minIndex + ", temp = " + temp,
+                    action: "swap index " + minIndex + " with index " + i,
+                    description: minIndex === i
+                        ? "Index " + i + " already holds the smallest value in this pass (" + placedValue + "). It is swapped with itself, so the list does not change."
+                        : "Comparing is finished for this pass. The smallest value, " + chosenValue + " at index " + minIndex + ", is swapped with " + placedValue + " at index " + i + ". " + chosenValue + " moves into index " + i + ".",
+                    array: formatList(a),
+                    values: a.slice(),
+                    marks: swapMarks
+                });
+            }
+            if (steps.length === 0) {
+                steps.push({
+                    stage: "Selection sort",
+                    variables: "size = " + a.length,
+                    action: "i < size - 1 is false, so the loops do not run",
+                    description: "The list has fewer than two values, so nothing is compared. The order stays the same.",
+                    array: formatList(a),
+                    values: a.slice(),
+                    marks: {}
+                });
+            }
+            return { array: a, steps };
+        }
+
+        function bubbleSort(arr) {
+            const a = arr.slice();
+            const steps = [];
+            for (let i = 0; i < a.length - 1; i++) {
+                for (let j = 0; j < a.length - i - 1; j++) {
+                    const leftVal = a[j];
+                    const rightVal = a[j + 1];
+                    const swapped = leftVal > rightVal;
+                    if (swapped) {
+                        a[j] = rightVal;
+                        a[j + 1] = leftVal;
+                    }
+                    const marks = {};
+                    addMark(marks, j, "j");
+                    addMark(marks, j + 1, "j+1");
+                    if (swapped) {
+                        addMark(marks, j, "swap");
+                        addMark(marks, j + 1, "swap");
+                    }
+                    steps.push({
+                        stage: "Bubble sort",
+                        variables: "i = " + i + ", j = " + j + ", arr.get(j) = " + leftVal + ", arr.get(j + 1) = " + rightVal,
+                        action: swapped ? "arr.get(j) > arr.get(j + 1), swap" : "arr.get(j) <= arr.get(j + 1), no swap",
+                        description: swapped
+                            ? "Comparing index " + j + " (" + leftVal + ") with index " + (j + 1) + " (" + rightVal + "). " + leftVal + " is greater than " + rightVal + ", so the two values swap."
+                            : "Comparing index " + j + " (" + leftVal + ") with index " + (j + 1) + " (" + rightVal + "). " + leftVal + " is not greater than " + rightVal + ", so they stay in this order.",
+                        array: formatList(a),
+                        values: a.slice(),
+                        marks: marks
+                    });
+                }
+            }
+            if (steps.length === 0) {
+                steps.push({
+                    stage: "Bubble sort",
+                    variables: "size = " + a.length,
+                    action: "i < size - 1 is false, so the loops do not run",
+                    description: "The list has fewer than two values, so nothing is compared. The order stays the same.",
+                    array: formatList(a),
+                    values: a.slice(),
+                    marks: {}
+                });
+            }
+            return { array: a, steps };
+        }
+
+        function requireList() {
+            if (numbers.length === 0) {
+                showError("Add at least one number to the list.");
+                return false;
+            }
+            return true;
+        }
+
+        function requireTarget() {
+            const target = parseWholeNumber(targetInput.value);
+            if (target === null) {
+                showError("Enter a whole number as the target.");
+                return null;
+            }
+            return target;
+        }
+
+        document.getElementById("add-form").addEventListener("submit", (event) => {
+            event.preventDefault();
+            const value = parseWholeNumber(valueInput.value);
+            if (value === null) {
+                showError("Enter a whole number to add.");
+                return;
+            }
+            numbers.push(value);
+            valueInput.value = "";
+            showError("");
+            renderList();
+            valueInput.focus();
+        });
+
+        document.getElementById("clear-btn").addEventListener("click", () => {
+            numbers.splice(0, numbers.length);
+            showError("");
+            renderList();
+        });
+
+        document.getElementById("linear-btn").addEventListener("click", () => {
+            binaryPanel.hidden = true;
+            if (!requireList()) {
+                return;
+            }
+            const target = requireTarget();
+            if (target === null) {
+                return;
+            }
+            const result = linearSearch(numbers, target);
+            play(result.steps, result.output);
+        });
+
+        document.getElementById("binary-btn").addEventListener("click", () => {
+            binaryPanel.hidden = false;
+            showError("");
+        });
+
+        function startBinary(sortName) {
+            if (!requireList()) {
+                return;
+            }
+            const target = requireTarget();
+            if (target === null) {
+                return;
+            }
+            const sorted = sortName === "selection" ? selectionSort(numbers) : bubbleSort(numbers);
+            const found = binarySearch(sorted.array, target);
+            play(sorted.steps.concat(found.steps), found.output);
+        }
+
+        document.getElementById("binary-selection").addEventListener("click", () => startBinary("selection"));
+        document.getElementById("binary-bubble").addEventListener("click", () => startBinary("bubble"));
+
+        function startSort(sortName) {
+            binaryPanel.hidden = true;
+            if (!requireList()) {
+                return;
+            }
+            const sorted = sortName === "selection" ? selectionSort(numbers) : bubbleSort(numbers);
+            play(sorted.steps, "Your sorted array is: " + formatList(sorted.array));
+        }
+
+        document.getElementById("sort-selection").addEventListener("click", () => startSort("selection"));
+        document.getElementById("sort-bubble").addEventListener("click", () => startSort("bubble"));
+
+        showTableBtn.addEventListener("click", () => {
+            if (currentPage !== "table") {
+                showPage("table", true);
+            }
+        });
+        showVisualBtn.addEventListener("click", () => {
+            if (currentPage !== "visual") {
+                showPage("visual", true);
+            }
+        });
+
+        modeAutoBtn.addEventListener("click", () => setPlayMode("automatic"));
+        modeManualBtn.addEventListener("click", () => setPlayMode("manual"));
+        prevStepBtn.addEventListener("click", () => {
+            if (prevResolver) {
+                prevResolver();
+            }
+        });
+        nextStepBtn.addEventListener("click", () => {
+            if (nextResolver) {
+                nextResolver();
+            }
+        });
+
+        renderList();
     </script>
 </body>
 </html>
